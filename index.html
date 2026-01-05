@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Flask Todo List</title>
+		<link rel="stylesheet" href="/static/css/styles.css">
+	</head>
+	<body>
+		<div class="container">
+			<div class="card">
+				<div class="header">
+					<div class="brand">
+						<div class="logo">TD</div>
+						<div>
+							<h1>Todo List</h1>
+							<div class="meta">Simple, personal task manager</div>
+						</div>
+						</div>
+							<div>
+								<span class="meta">Manage your todos</span>
+								<div class="filters">
+									<button class="filter-btn active" data-filter="all">All</button>
+									<button class="filter-btn" data-filter="active">Active</button>
+									<button class="filter-btn" data-filter="done">Completed</button>
+									<span class="count" id="todo-count">0</span>
+									<button class="small" id="clear-completed">Clear completed</button>
+								</div>
+							</div>
+					</div>
+					<form class="todo-form" action="/add" method="post">
+						<input name="title" placeholder="Add a new task" required class="input-wide" />
+						<button class="btn" type="submit">Add</button>
+					</form>
+
+
+					<ul id="todo-list">
+						{% for t in todos %}
+						<li data-done="{{ '1' if t.done else '0' }}" class="fade-in">
+							<span class="title {% if t.done %}done{% endif %}">{{ t.title }}</span>
+							<span class="controls">
+								<form action="/toggle/{{ t.id }}" method="post" style="display:inline">
+									<button class="small" type="submit">{% if t.done %}Undo{% else %}Done{% endif %}</button>
+								</form>
+								<form action="/delete/{{ t.id }}" method="post" style="display:inline">
+									<button class="small danger" type="submit">Delete</button>
+								</form>
+							</span>
+						</li>
+						{% else %}
+						<li class="empty">No todos yet.</li>
+						{% endfor %}
+					</ul>
+				</div>
+			</div>
+		</div>
+		<script src="/static/script.js"></script>
+	</body>
+	</html>

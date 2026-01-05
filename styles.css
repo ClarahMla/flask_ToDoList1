@@ -1,0 +1,58 @@
+:root{
+	--bg:#f6f8fb;
+	--card:#ffffff;
+	--muted:#6b7280;
+	--accent:#2563eb;
+	--accent-2:#7c3aed;
+	--radius:12px;
+}
+*{box-sizing:border-box}
+body{
+	font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	background:linear-gradient(180deg,var(--bg),#eef2ff);
+	margin:0; padding:32px; color:#0f172a;
+}
+.logo{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+.container{max-width:840px;margin:24px auto;padding:24px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:0 6px 20px rgba(16,24,40,0.08);padding:20px}
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+h1{margin:0;font-size:20px}
+.meta{color:var(--muted);font-size:13px}
+
+.todo-form{display:flex;gap:12px;margin:16px 0}
+.input-wide{flex:1;padding:10px 12px;border-radius:10px;border:1px solid #e6e9ef;font-size:15px}
+.btn{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;border:none;font-weight:600}
+.btn.secondary{background:#efefff;color:#1f2d5a}
+
+ul{list-style:none;padding:0;margin:0}
+li{display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(245,247,255,0.6));margin-bottom:8px;transition:transform .12s ease,box-shadow .12s ease}
+li:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(16,24,40,0.06)}
+.title{font-size:15px}
+.done{opacity:0.6;text-decoration:line-through;color:var(--muted)}
+.controls{display:flex;gap:8px}
+.small{padding:6px 10px;font-size:13px;border-radius:8px}
+.danger{background:#fff5f5;color:#b91c1c;border:1px solid #fee2e2}
+
+.empty{padding:20px;text-align:center;color:var(--muted)}
+
+/* Filters bar */
+.filters{display:flex;gap:8px;align-items:center;margin-top:8px}
+.filter-btn{background:transparent;border:1px solid transparent;padding:6px 10px;border-radius:8px;color:var(--muted);cursor:pointer}
+.filter-btn.active{background:#eef2ff;color:var(--accent);border-color:#e0e7ff}
+.count{font-size:13px;color:var(--muted);margin-left:8px}
+
+/* animations */
+.fade-in{animation:fadeIn .18s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.slide-out{animation:slideOut .22s ease forwards}
+@keyframes slideOut{to{opacity:0;transform:translateX(30px) scale(.98);height:0;margin:0;padding:0}}
+
+
+@media (max-width:600px){
+	.header{flex-direction:column;align-items:flex-start;gap:8px}
+	.todo-form{flex-direction:column}
+	.btn{width:100%}
+}
+
